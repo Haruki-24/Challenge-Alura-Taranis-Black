@@ -29,8 +29,8 @@
 
 <table align="center">
   <tr>
-    <td width="50%"><img src="assets/screenshots/01_dashboard_kpis.png" alt="Dashboard Financiero - KPIs Principales"></td>
-    <td width="50%"><img src="assets/screenshots/02_dashboard_kpis.png" alt="Dashboard Financiero - Gráficos y Detalle"></td>
+    <td width="50%"><img src="./assets/screenshots/01_dashboard_kpis.png" alt="Dashboard Financiero - KPIs Principales"></td>
+    <td width="50%"><img src="../assets/screenshots/02_dashboard_kpis.png" alt="Dashboard Financiero - Gráficos y Detalle"></td>
   </tr>
   <tr>
     <td width="50%"><img src="assets/screenshots/03_simulador_triaje.png" alt="Simulador de Triaje - Entrada de Datos"></td>
