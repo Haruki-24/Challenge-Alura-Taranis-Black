@@ -27,14 +27,21 @@
 
 ## 🖼️ Evidencia visual
 
-<!-- ![Dashboard Streamlit — KPIs financieros](assets/screenshots/01_dashboard_kpis.png) -->
-> 📷 *Pendiente: captura del dashboard Streamlit con KPIs.*
-
-<!-- ![Simulador de triaje — propuesta procesada](assets/screenshots/02_simulador_triaje.png) -->
-> 📷 *Pendiente: captura del simulador procesando una propuesta y generando el correo estandarizado.*
-
-<!-- ![Workflow n8n — triaje y estandarización](assets/screenshots/03_n8n_workflow.png) -->
-> 📷 *Pendiente: captura del workflow WF-02 en n8n.*
+<table align="center">
+  <tr>
+    <td width="50%"><img src="assets/screenshots/01_dashboard_kpis.png" alt="Dashboard Financiero - KPIs Principales"></td>
+    <td width="50%"><img src="assets/screenshots/02_dashboard_kpis.png" alt="Dashboard Financiero - Gráficos y Detalle"></td>
+  </tr>
+  <tr>
+    <td width="50%"><img src="assets/screenshots/03_simulador_triaje.png" alt="Simulador de Triaje - Entrada de Datos"></td>
+    <td width="50%"><img src="assets/screenshots/04_simulador_triaje.png" alt="Simulador de Triaje - Correo Estandarizado Generado"></td>
+  </tr>
+  <tr>
+    <td colspan="2" align="center">
+      <img src="assets/screenshots/05_workflow.png" alt="Workflow n8n - Triaje y Estandarización" width="80%">
+    </td>
+  </tr>
+</table>
 
 ---
 
@@ -47,7 +54,7 @@ Taranis Black es una empresa brasileña que vende sillas ergonómicas (ErgoPro),
 El flujo de aprobación de crédito, facturación y despacho tiene 5 pasos manuales:
 
 | Paso | Proceso actual | Dolor |
-|------|----------------|-------|
+| ------ | ---------------- | ------- |
 | 1 | Vendedor envía PDF por correo a `financiero@` | Sin validación previa. En picos, **+40 correos/día** sin prioridad. |
 | 2 | Asistente consulta 3 pantallas (ERP + Serasa + Excel) | **40 min** por pedido. 3 hojas no sincronizadas. |
 | 3 | Asistente redacta correo manual al Gerente | Sin motor de reglas. Incluso USD 8.000 de cliente viejo requiere aprobación. |
@@ -55,6 +62,7 @@ El flujo de aprobación de crédito, facturación y despacho tiene 5 pasos manua
 | 5 | Facturación manual + envío al CD | Errores de captura en códigos de producto, IE, CIF/FOB. |
 
 **Impacto medido (baseline del kit — hechos, no proyecciones)**:
+
 - **5 días** de retraso en el cierre contable mensual.
 - **USD 960.000** en fletes adicionales por emergencia.
 - **Inadimplencia B2B** 3,4 % vs meta 1,2 %.
@@ -85,15 +93,18 @@ No empecé por la herramienta. Empecé por entender el proceso.
 **Rediseño del proceso AS-IS → TO-BE** en 5 etapas, con IA aplicada en 3 capas:
 
 #### Capa 1 — Datos y estructura
+
 - Excel gerencial **`Taranis_Black_Modelo_Gerencial.xlsx`** (7 pestañas): Resumen_Ejecutivo, Finanzas_P&L, Productos_y_Catalogo, Carga_y_Excepciones, Control_Calidad_DQ, Base_Dados_Finanzas, Premisas_y_Auditoria.
 - Fórmulas dinámicas, validaciones y formato condicional. **Cero valores hardcodeados en cálculos.**
 
 #### Capa 2 — Orquestación y automatización
+
 - **4 workflows n8n** (WF-01 a WF-04): ingesta → triaje → RAG+respuesta → excepciones.
 - **Simulador Streamlit** para probar el flujo sin n8n (modo demo) o disparar webhook a n8n (modo integrado).
 - **Validaciones R1-R9**: CNPJ, IE, razón social, dirección, código producto, cantidad/valor, condición pago, CIF/FOB, completitud.
 
 #### Capa 3 — Inteligencia
+
 - **Agente RAG** (FastAPI + Chroma/Pinecone + OpenAI/Anthropic embeddings) sobre políticas de crédito, catálogo, SIPOC y matriz de alzada.
 - **Triaje y extracción** con LLM: clasifica propuesta, extrae campos JSON, detecta faltantes.
 - **Matriz de alzada**: auto-aprobación si monto ≤ USD 10.000 **y** score ≥ 700 **y** sin inadimplencia **y** historial ≥ 2 pedidos.
@@ -126,7 +137,7 @@ No empecé por la herramienta. Empecé por entender el proceso.
 > ⚠️ **Nota de honestidad metodológica**: los valores de *baseline* son hechos del kit de datos del challenge. Los valores *TO-BE* son **targets de diseño**, no mediciones productivas. El proyecto no se implementó en producción.
 
 | Métrica | Baseline (hecho) | Target TO-BE (diseño) |
-|---------|------------------|------------------------|
+| --------- | ------------------ | ------------------------ |
 | Cierre contable mensual | 5 días de retraso | **≤ 24 h** (meta directiva) / ≤ 2 días (intermedio) |
 | Tiempo de análisis de crédito | ~40 min | **≤ 5 min** automatizado |
 | Espera de aprobación gerencial | 24–48 h | **≤ 2 días** con motor de reglas |
@@ -137,6 +148,7 @@ No empecé por la herramienta. Empecé por entender el proceso.
 | Fletes (OPEX) | USD 3,74 M (+57,1 %) | Reducción progresiva a 0,8 % de facturación |
 
 **Impacto económico estimado** — *techos de impacto observados en el kit, no proyecciones de ahorro total*:
+
 - Retrabajo/cancelaciones: hasta **USD 1,25 M/año**.
 - Fletes duplicados: hasta **USD 0,96 M/año**.
 - Cancelaciones/reentregas: hasta **USD 0,73 M/año**.
@@ -147,7 +159,7 @@ No empecé por la herramienta. Empecé por entender el proceso.
 ### 6. Stack
 
 | Capa | Tecnologías |
-|------|-------------|
+| ------ | ------------- |
 | **IA y orquestación** | n8n · OpenCode (SST) + VS Code · OpenAI / Anthropic APIs · RAG (Chroma / Pinecone) · FastAPI |
 | **Datos y análisis** | Python 3.13 · Pandas · Plotly · openpyxl |
 | **Presentación** | Streamlit · Excel gerencial (7 pestañas) |
@@ -158,7 +170,7 @@ No empecé por la herramienta. Empecé por entender el proceso.
 #### 7.1 Validaciones R1-R9 (triaje y estandarización)
 
 | Regla | Campo | Validación | Acción si falla |
-|-------|-------|-----------|-----------------|
+| ------- | ------- | ----------- | ----------------- |
 | R1 | CNPJ | Formato y dígito verificador | Rechazar y solicitar corrección |
 | R2 | IE | Formato por UF | Rechazar |
 | R3 | Razón social | Coincidencia con tarjeta CNPJ | Devolver para aclaración |
@@ -172,7 +184,7 @@ No empecé por la herramienta. Empecé por entender el proceso.
 #### 7.2 SLAs de triaje
 
 | Prioridad | Criterio | SLA |
-|-----------|----------|-----|
+| ----------- | ---------- | ----- |
 | Urgente | Cliente existente + > USD 50.000 + entrega próxima | ≤ 30 min |
 | Alta | Cliente existente + > USD 10.000 | ≤ 1 h |
 | Normal | Nuevo cliente o ≤ USD 10.000 | ≤ 4 h |
@@ -192,18 +204,23 @@ No empecé por la herramienta. Empecé por entender el proceso.
 Documento completo: `04_gobernanza_etica_cumplimiento.md`. Extracto de la **política de IA responsable**:
 
 #### Permitido (bajo control)
+
 Clasificación y extracción · automatización de flujos estructurados · RAG para consultar políticas · motor de reglas con umbrales auditables · detección de anomalías · dashboards SLA/BI.
 
 #### Prohibido
+
 Decisiones de crédito de alto riesgo sin supervisión · uso de datos personales fuera de finalidad · modificar límites de crédito sin aprobación · enviar datos a terceros no autorizados · discriminar clientes por criterios no justificados · alterar logs de decisión.
 
 #### Human-in-the-Loop (obligatorio)
+
 Correos fuera de formato · consulta a buró de crédito · discrepancias en registros críticos · excepciones al motor de reglas.
 
 #### Marco legal
+
 **LFPDPPP (México)** como referencia principal + consideraciones de **LGPD (Brasil)** por el contexto simulado. Principios: finalidad, consentimiento, derechos ARCO, minimización, seguridad, retención y transferencia.
 
 #### Comité de gobernanza
+
 Gerente Financiero (presidencia) + Responsable de datos/procesos + Representante comercial + Representante del CD + Asesor legal. Reuniones mensuales y trimestrales.
 
 ### 9. Qué demuestra este proyecto
@@ -228,7 +245,7 @@ Taranis Black is a Brazilian company selling ergonomic chairs (ErgoPro), height-
 The credit approval, invoicing and dispatch flow has 5 manual steps:
 
 | Step | Current process | Pain |
-|------|-----------------|------|
+| ------ | ----------------- | ------ |
 | 1 | Sales rep emails PDF to `financiero@` | No prior validation. Peak days: **+40 emails/day** with no priority order. |
 | 2 | Assistant checks 3 screens (ERP + Serasa + Excel) | **40 min** per order. 3 unsynced spreadsheets. |
 | 3 | Assistant manually drafts email to Manager | No rules engine. Even USD 8,000 from a long-time client needs approval. |
@@ -236,6 +253,7 @@ The credit approval, invoicing and dispatch flow has 5 manual steps:
 | 5 | Manual invoicing + dispatch to DC | Data-entry errors on product codes, IE, CIF/FOB. |
 
 **Measured impact (kit baseline — facts, not projections)**:
+
 - **5-day** delay in monthly accounting close.
 - **USD 960,000** in emergency freight costs.
 - **B2B delinquency** 3.4 % vs 1.2 % target.
@@ -297,7 +315,7 @@ I didn't start with the tool. I started by understanding the process.
 > ⚠️ **Methodological honesty note**: baseline values are facts from the challenge's data kit. TO-BE values are **design targets**, not production measurements. This project was not deployed to production.
 
 | Metric | Baseline (fact) | TO-BE target (design) |
-|--------|-----------------|------------------------|
+| -------- | ----------------- | ------------------------ |
 | Monthly accounting close | 5-day delay | **≤ 24 h** (directive goal) / ≤ 2 days (intermediate) |
 | Credit analysis time | ~40 min | **≤ 5 min** automated |
 | Managerial approval wait | 24–48 h | **≤ 2 days** with rules engine |
@@ -312,7 +330,7 @@ I didn't start with the tool. I started by understanding the process.
 ### 6. Stack
 
 | Layer | Technologies |
-|-------|--------------|
+| ------- | -------------- |
 | **AI & orchestration** | n8n · OpenCode (SST) + VS Code · OpenAI / Anthropic APIs · RAG (Chroma / Pinecone) · FastAPI |
 | **Data & analysis** | Python 3.13 · Pandas · Plotly · openpyxl |
 | **Presentation** | Streamlit · managerial Excel (7 tabs) |
@@ -323,7 +341,7 @@ I didn't start with the tool. I started by understanding the process.
 #### R1-R9 validations (triage & standardization)
 
 | Rule | Field | Validation | Action on failure |
-|------|-------|-----------|-------------------|
+| ------ | ------- | ----------- | ------------------- |
 | R1 | CNPJ | Format & check digit | Reject and request correction |
 | R2 | State registration (IE) | Format per state | Reject |
 | R3 | Legal name | Match with CNPJ card | Return for clarification |
@@ -337,7 +355,7 @@ I didn't start with the tool. I started by understanding the process.
 #### Triage SLAs
 
 | Priority | Criterion | SLA |
-|----------|-----------|-----|
+| ---------- | ----------- | ----- |
 | Urgent | Existing client + > USD 50,000 + near due date | ≤ 30 min |
 | High | Existing client + > USD 10,000 | ≤ 1 h |
 | Normal | New client or ≤ USD 10,000 | ≤ 4 h |

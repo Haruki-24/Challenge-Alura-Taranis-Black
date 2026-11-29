@@ -1,3 +1,7 @@
+
+# Flujo
+
+```mermaid
 flowchart TD
     A[Correo / Propuesta] --> B[IMAP Trigger / Webhook]
     B --> C[Extract Text / OCR]
@@ -14,3 +18,4 @@ flowchart TD
     L --> M
     style A fill:#1F3864,color:#fff
     style M fill:#548235,color:#fff
+```
