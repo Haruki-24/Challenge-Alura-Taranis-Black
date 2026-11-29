@@ -113,7 +113,7 @@
 ## #006 — Optimización de carga de datos y presentación de la información (Finanzas)
 
 - **Fecha:** 2026-11-26 (interacción en curso).
-- **Etapa:** Diseño de carga de datos y presentación ejecutiva (BI/visualización).
+- **Etapa:** Diseño de carga de datos y presentación ejecutiva (BI/visualizació
 - **Herramienta / Modelo:** VS Code + OpenCode (SST) / Beam Free (`opencode/beam-free`, declarado).
 - **Prompt (resumen):** El usuario solicitó avanzar desde el diagnóstico hacia el diseño de una solución para optimizar la carga/preparación de datos y estructurar la presentación de la información en Taranis Black (Finanzas), proponiendo la mejor organización (secciones, vistas, indicadores, tablas, controles de calidad y apoyos visuales) sin imponer una estructura cerrada ni inventar datos faltantes.
 - **Fuentes revisadas:** guía oficial, documentos de `docs_agente/` (00–04), `05_Finanzas_Presupuesto_vs_Real.xlsx`, `06_SIPOC.pdf`, `01_Catalogo...`, entregables previos.
@@ -150,7 +150,7 @@
 - **Etapa:** Informe de análise de dados e problemas de negócio (consultoria/auditoria).
 - **Herramienta / Modelo:** VS Code + OpenCode (SST) / Beam Free (`opencode/beam-free`, declarado); Python 3.13.2 (`.venv`).
 - **Prompt (resumen):** El usuario solicitó preparar el primer informe en PDF posterior al documento de carga y presentación: análisis de datos y problemas de negocio detectados en Taranis Black, con enfoque de consultoría de auditoría, basado en el kit y en lo trabajado en `docs_agente/`.
-- **Artefactos:** `docs_challenge/entregables/06_informe_analise_dados_problemas_negocio.pdf` (6 páginas; regenerado con fpdf2 a partir de datos verificados, corrigiendo errores de impresión).
+- **Artefactos:** `docs_challenge/entregables/06_informe_analise_dados_problemas_negocio.pdf` (6 páginas; regenerado con fpdf2 a partir de datos verificados, corrigiendo errores de impresió
 - **Estado:** Completado.
 
 ---
@@ -202,7 +202,7 @@
 ## #014 — Herramientas IA (n8n): RAG, triaje y estandarización de email
 
 - **Fecha:** 2026-11-27 (interacción en curso).
-- **Etapa:** Diseño de herramientas IA para automatización de flujo (n8n).
+- **Etapa:** Diseño de herramientas IA para automatización de flujo (n8
 - **Herramienta / Modelo:** VS Code + OpenCode (SST) / Beam Free (`opencode/beam-free`, declarado).
 - **Prompt (resumen):** El usuario solicitó crear `docs_agente/herramientas_ia/` con documentación de bases para el agente RAG, triaje y estandarización de email, evaluando viabilidad local de n8n y proponiendo una solución creativa (simulación de entrada de correo).
 - **Artefactos:** `docs_agente/herramientas_ia/` (01-05.md, README.md, simulador Streamlit, 4 workflows JSON) — LLM cloud (OpenAI/Anthropic), RAG con vector DB, triaje/estandarización con validaciones R1-R9.
@@ -239,6 +239,28 @@
 - **Herramienta / Modelo:** VS Code + OpenCode (SST) / Beam Free (`opencode/beam-free`, declarado).
 - **Prompt (resumen):** El usuario solicitó revisar y depurar los 5 archivos en `docs_agente/a_revisar/` (idioma, coherencia contextual datos vs. gobernanza desde México, trazabilidad, Mermaid, distinción de datos verificados/estimaciones/metas), sin modificar el `.docx` final.
 - **Artefactos:** `docs_agente/a_revisar/01-05.md` (corregidos: términos en portugués reemplazados, trazabilidad actualizada a `del_agente/`, referencias a entorno/modelo Beam Free, contexto de gobernanza México/LFPDPPP, frase cortada completada).
+- **Estado:** Completado.
+
+---
+
+## #018 — Plan de Ruta para revisión del Informe_Ruta_4_finanzas_COMPLETO.docx
+
+- **Fecha:** 2026-11-28 (interacción en curso).
+- **Etapa:** Planificación de revisión de informe completo (.docx).
+- **Herramienta / Modelo:** VS Code + OpenCode (SST) / Beam Free (`opencode/beam-free`, declarado).
+- **Prompt (resumen):** El usuario solicitó generar un archivo Markdown de Plan de Ruta en `docs_agente/del_agente/` detallando la extracción íntegra del `.docx` final, la estructura de observaciones (modificar/agregar/faltantes) y la integración de datos de GitHub/Google Drive, sin modificar aún el `.docx`.
+- **Artefactos:** `docs_agente/del_agente/informe_completo_con_observaciones.md` (generado con contenido completo del .docx, observaciones inline + consolidadas, datos de GitHub y placeholder de Google Drive).
+- **Estado:** Completado.
+
+---
+
+## #019 — Plan de Ruta para revisión del Informe_Ruta_4_finanzas_COMPLETO.docx
+
+- **Fecha:** 2026-11-28 (interacción en curso).
+- **Etapa:** Planificación de revisión de informe completo (.docx) + observaciones de auditoría.
+- **Herramienta / Modelo:** VS Code + OpenCode (SST) / Beam Free (`opencode/beam-free`, declarado).
+- **Prompt (resumen):** El usuario solicitó generar un archivo Markdown de Plan de Ruta en `docs_agente/del_agente/` detallando la extracción íntegra del `.docx` final, la estructura de observaciones (modificar/agregar/faltantes) y la integración de datos de GitHub y Google Drive, sin modificar el `.docx`.
+- **Artefactos:** `docs_agente/del_agente/informe_completo_con_observaciones.md` (generado con contenido completo del .docx, observaciones inline + consolidadas, datos de GitHub y placeholder de Google Drive).
 - **Estado:** Completado.
 
 ---
