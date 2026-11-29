@@ -27,18 +27,24 @@
 
 ## 🖼️ Evidencia visual
 
-<table align="center">
+<table align="center" width="100%">
   <tr>
-    <td width="50%"><img src="assets/screenshots/01_dashboard_kpis.png" alt="Dashboard Financiero - KPIs Principales"></td>
-    <td width="50%"><img src="assets/screenshots/02_dashboard_kpis.png" alt="Dashboard Financiero - Gráficos y Detalle"></td>
+    <td width="35%" align="center" valign="top">
+      <img src="assets/screenshots/01_dashboard_kpis.png" alt="Dashboard Financiero - KPIs Principales">
+    </td>
+    <td width="35%" align="center" valign="top">
+      <img src="assets/screenshots/03_simulador_triaje.png" alt="Simulador de Triaje - Entrada de Datos">
+    </td>
+    <td rowspan="2" width="30%" align="center" valign="middle">
+      <img src="assets/screenshots/05_workflow.png" alt="Workflow n8n - Triaje y Estandarización">
+    </td>
   </tr>
   <tr>
-    <td width="50%"><img src="assets/screenshots/03_simulador_triaje.png" alt="Simulador de Triaje - Entrada de Datos"></td>
-    <td width="50%"><img src="assets/screenshots/04_simulador_triaje.png" alt="Simulador de Triaje - Correo Estandarizado Generado"></td>
-  </tr>
-  <tr>
-    <td colspan="2" align="center">
-      <img src="assets/screenshots/05_workflow.png" alt="Workflow n8n - Triaje y Estandarización" width="60%">
+    <td width="35%" align="center" valign="top">
+      <img src="assets/screenshots/02_dashboard_kpis.png" alt="Dashboard Financiero - Gráficos y Detalle">
+    </td>
+    <td width="35%" align="center" valign="top">
+      <img src="assets/screenshots/04_simulador_triaje.png" alt="Simulador de Triaje - Correo Estandarizado Generado">
     </td>
   </tr>
 </table>
