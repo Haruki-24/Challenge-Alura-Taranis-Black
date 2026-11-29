@@ -221,6 +221,17 @@
 
 ---
 
+## #016 — Revisión y generación de informes en .doc (Español Argentina)
+
+- **Fecha:** 2026-11-28 (interacción en curso).
+- **Etapa:** Revisión de PDFs y generación de documentos .doc.
+- **Herramienta / Modelo:** VS Code + OpenCode (SST) / Beam Free (`opencode/beam-free`, declarado); Python 3.13.2 (`.venv`) + python-docx.
+- **Prompt (resumen):** El usuario solicitó generar los informes 06, 07, 08 y 09 en formato .doc, con revisión previa de los PDFs actuales, correcciones y sugerencias de mejora, todo en español (Argentina).
+- **Artefactos:** `docs_agente/06_informe_analise_dados_problemas_negocio.docx`, `07_informe_excel_atual_vs_proposto.docx`, `08_informe_auditoria_final.docx`, `09_informe_integracion_herramientas_ia.docx` (generados en español (Argentina) con correcciones de términos y mejoras).
+- **Estado:** Completado.
+
+---
+
 ## Notas para registros futuros
 
 - Antes de generar cualquier documento nuevo en `docs_agente/`, presentar primero un Plan de Ruta y esperar aprobación (regla de `AGENTS.md`).
