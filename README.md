@@ -38,7 +38,7 @@
   </tr>
   <tr>
     <td colspan="2" align="center">
-      <img src="assets/screenshots/05_workflow.png" alt="Workflow n8n - Triaje y Estandarización" width="80%">
+      <img src="assets/screenshots/05_workflow.png" alt="Workflow n8n - Triaje y Estandarización" width="60%">
     </td>
   </tr>
 </table>
